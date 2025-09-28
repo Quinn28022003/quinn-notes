@@ -1,0 +1,53 @@
+{
+  "name": "my-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "build": "next build --turbopack",
+    "start": "next start",
+    "lint": "eslint",
+    "format": "prettier --write '**/*.{js,ts,tsx,jsx,json,css,md}'",
+    "prettier:check": "prettier --check '**/*.{js,ts,tsx,jsx,json,css,md}'",
+    "prepare": "husky install",
+    "migrate:up": "cross-env NODE_ENV=development node scripts/migrate.js up",
+    "migrate:up:force": "cross-env NODE_ENV=development node scripts/migrate.js up:force",
+    "migrate:down": "cross-env NODE_ENV=development node scripts/migrate.js down",
+    "migrate:status": "cross-env NODE_ENV=development node scripts/migrate.js status",
+    "migrate:up:prod": "cross-env NODE_ENV=production node scripts/migrate.js up",
+    "migrate:up:force:prod": "cross-env NODE_ENV=production node scripts/migrate.js up:force",
+    "migrate:down:prod": "cross-env NODE_ENV=production node scripts/migrate.js down",
+    "migrate:status:prod": "cross-env NODE_ENV=production node scripts/migrate.js status"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.7.0",
+    "clsx": "^2.1.1",
+    "dotenv": "^17.2.2",
+    "next": "15.5.4",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "tailwind-merge": "^3.3.1",
+    "typescript-eslint": "^8.44.1"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "cross-env": "^10.0.0",
+    "eslint": "^9",
+    "eslint-config-next": "15.5.4",
+    "husky": "^8",
+    "lint-staged": "^13",
+    "prettier": "^3",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  },
+  "lint-staged": {
+    "**/*.{js,ts,tsx,jsx,json,css,md}": [
+      "prettier --write",
+      "eslint --fix"
+    ]
+  }
+}
